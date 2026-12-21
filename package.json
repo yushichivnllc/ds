@@ -1,0 +1,21 @@
+{
+  "name": "ds-excel-automation",
+  "version": "1.0.0",
+  "description": "Web Node.js t\u1ef1 \u0111\u1ed9ng h\u00f3a Excel: d\u00f9ng file danh s\u00e1ch l\u1edbp l\u00e0m khu\u00f4n m\u1eabu, th\u00eam/\u0111\u1ed5i c\u1ed9t, s\u1eeda d\u00f2ng \u0111i\u1ec3m r\u00e8n luy\u1ec7n v\u00e0 xu\u1ea5t .xlsx \u0111\u00fang \u0111\u1ecbnh d\u1ea1ng g\u1ed1c.",
+  "private": true,
+  "type": "commonjs",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test test/excel.test.js"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "express": "^4.19.2",
+    "multer": "^2.0.1"
+  }
+}

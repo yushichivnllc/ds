@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EXCEL AUTO — Danh sách lớp &amp; điểm rèn luyện</title>
+  <meta name="description" content="Web tự động hóa Excel: nạp khuôn danh sách lớp CT2903, thêm cột, đổi tiêu đề điểm rèn luyện, xuất file .xlsx đúng định dạng gốc." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,700;0,800;0,900;1,800;1,900&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <!-- Lưới graph-paper cắt mép trên như poster -->
+  <div class="graph-strip graph-top" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" id="brandHome" aria-label="Excel Auto — trang chủ">
+      <span class="brand-box">EXCEL<span class="brand-dot">·</span>AUTO</span>
+      <span class="brand-sub pixel">DS-EXCEL v1.0</span>
+    </a>
+    <nav class="topbar-actions" aria-label="Thao tác chính">
+      <span class="chip chip-black hide-sm">KHUÔN CT2903</span>
+      <a class="btn btn-ghost" href="/samples/drl-CT2903-mau-goc.xlsx" download>Tải file mẫu gốc</a>
+      <button class="btn btn-primary" id="btnExportTop" type="button">Xuất Excel ↓</button>
+    </nav>
+  </header>
+
+  <main class="page">
+    <!-- ============ HERO (phong cách poster) ============ -->
+    <section class="hero" aria-labelledby="pageTitle">
+      <svg class="deco deco-cursor" viewBox="0 0 120 130" aria-hidden="true" focusable="false">
+        <path d="M28 8 L92 62 L62 68 L78 104 L60 112 L44 76 L28 96 Z" fill="#FF6A00" stroke="#141310" stroke-width="7" stroke-linejoin="miter"/>
+        <path d="M28 8 L92 62 L62 68 L78 104 L60 112 L44 76 L28 96 Z" fill="none" stroke="#141310" stroke-width="1.5" stroke-linejoin="miter" opacity=".35"/>
+      </svg>
+      <svg class="deco deco-hourglass" viewBox="0 0 100 120" aria-hidden="true" focusable="false">
+        <g fill="#141310">
+          <rect x="8" y="4" width="84" height="12"/><rect x="18" y="16" width="64" height="10"/>
+          <rect x="34" y="26" width="32" height="10"/><rect x="42" y="36" width="16" height="12"/>
+          <rect x="46" y="48" width="8" height="24"/>
+          <rect x="42" y="72" width="16" height="12"/><rect x="34" y="84" width="32" height="10"/>
+          <rect x="18" y="94" width="64" height="10"/><rect x="8" y="104" width="84" height="12"/>
+        </g>
+        <g fill="#141310" opacity=".85">
+          <rect x="30" y="30" width="8" height="8"/><rect x="62" y="30" width="8" height="8"/>
+          <rect x="38" y="42" width="8" height="8"/><rect x="54" y="42" width="8" height="8"/>
+          <rect x="30" y="80" width="8" height="8"/><rect x="62" y="80" width="8" height="8"/>
+        </g>
+      </svg>
+
+      <p class="hero-kicker">TỰ ĐỘNG HÓA EXCEL <span aria-hidden="true">↗</span></p>
+      <h1 id="pageTitle" class="hero-title">
+        DANH SÁCH<br />
+        <span class="hero-title-accent">LỚP</span>
+        <span class="hero-chip">ĐIỂM RÈN LUYỆN</span>
+      </h1>
+      <p class="hero-desc">
+        Nạp <strong>khuôn file lớp</strong> của bạn (mẫu sẵn <strong>CT2903</strong>) → sửa ô,
+        <mark>thêm cột</mark>, đổi tiêu đề “Điểm rèn luyện” → bấm
+        <strong>Xuất Excel</strong> để nhận lại file <strong>.xlsx đúng định dạng gốc</strong>.
+      </p>
+
+      <svg class="hero-path" viewBox="0 0 520 90" aria-hidden="true" focusable="false">
+        <path d="M8 14 H250 Q330 14 330 48 Q330 82 415 78 H512" fill="none" stroke="#141310" stroke-width="3" stroke-dasharray="10 10"/>
+        <circle cx="8" cy="14" r="5" fill="#141310"/>
+      </svg>
+    </section>
+
+    <!-- ============ THỐNG KÊ ============ -->
+    <section class="stats" aria-label="Thống kê nhanh">
+      <div class="stat">
+        <span class="stat-num" id="statStudents">0</span>
+        <span class="stat-label">Sinh viên</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" id="statColumns">0</span>
+        <span class="stat-label">Cột trong bảng</span>
+      </div>
+      <div class="stat stat-orange">
+        <span class="stat-num" id="statAverage">—</span>
+        <span class="stat-label" id="statAverageLabel">Điểm trung bình</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num pixel-stat" id="statClass">CT2903</span>
+        <span class="stat-label">Lớp · Năm học <span id="statYear">2026-2027</span></span>
+      </div>
+    </section>
+
+    <!-- ============ KHU VỰC LÀM VIỆC ============ -->
+    <section class="workspace" aria-labelledby="workspaceTitle">
+      <div class="workspace-head">
+        <h2 id="workspaceTitle" class="workspace-title">BÀN LÀM VIỆC <span class="pixel">/ EDITOR</span></h2>
+        <p class="workspace-note" id="saveStatus" role="status">Nháp tự lưu trên trình duyệt</p>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="toolbar" role="toolbar" aria-label="Công cụ">
+        <label class="btn btn-primary btn-file" for="fileInput">
+          <span aria-hidden="true">↑</span> Tải khuôn .xlsx của bạn
+        </label>
+        <input id="fileInput" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden />
+        <button class="btn" id="btnUseTemplate" type="button" title="Nạp lại mẫu CT2903 trích từ file gốc">Dùng mẫu CT2903</button>
+        <span class="toolbar-sep" aria-hidden="true"></span>
+        <button class="btn btn-orange" id="btnAddColumn" type="button">＋ Thêm cột</button>
+        <button class="btn" id="btnAddRow" type="button">＋ Thêm dòng</button>
+        <button class="btn" id="btnSortScore" type="button" title="Sắp xếp giảm dần theo cột điểm và đánh lại Stt">Sắp xếp điểm ↓</button>
+        <span class="toolbar-sep" aria-hidden="true"></span>
+        <button class="btn btn-ghost" id="btnUndo" type="button" title="Hoàn tác (Ctrl+Z)">↶ Hoàn tác</button>
+        <div class="toolbar-search">
+          <label class="sr-only" for="searchInput">Tìm sinh viên theo tên hoặc mã SV</label>
+          <input id="searchInput" type="search" placeholder="Tìm tên / mã SV…" autocomplete="off" />
+        </div>
+      </div>
+
+      <p class="toolbar-hint">
+        Kéo-thả file <strong>.xlsx</strong> vào bảng cũng được. Bấm vào <strong>tiêu đề cột</strong> để đổi tên
+        (ví dụ: “Điểm rèn luyện” → “Điểm rèn luyện HK1”), dùng ◀ ▶ để chuyển cột, ✕ để xóa cột.
+      </p>
+      <div id="dropHint" class="drop-hint" hidden>THẢ FILE .XLSX VÀO ĐÂY ĐỂ NẠP KHUÔN</div>
+
+      <!-- Meta của khuôn -->
+      <details class="meta-panel" open>
+        <summary><span class="chip chip-black">KHUÔN MẪU</span> Quốc hiệu · Tiêu đề · Lớp · Năm học <span class="meta-toggle-hint">(sửa tại đây, xuất file giữ nguyên vị trí)</span></summary>
+        <div class="meta-grid">
+          <label>Trường (dòng 1)
+            <input id="metaSchool1" type="text" /></label>
+          <label>Trường (dòng 2)
+            <input id="metaSchool2" type="text" /></label>
+          <label>Phòng ban
+            <input id="metaDepartment" type="text" /></label>
+          <label>Cộng hoà (bên phải)
+            <input id="metaNation1" type="text" /></label>
+          <label>Khẩu hiệu (bên phải)
+            <input id="metaNation2" type="text" /></label>
+          <label>Tiêu đề bảng
+            <input id="metaTitle" type="text" /></label>
+          <label>Dòng lớp
+            <input id="metaClassLine" type="text" /></label>
+          <label>Năm học
+            <input id="metaYearLine" type="text" /></label>
+        </div>
+      </details>
+
+      <!-- Cảnh báo dữ liệu -->
+      <div id="warnings" class="warnings" hidden></div>
+
+      <!-- Bảng sửa trực tiếp -->
+      <div class="table-wrap" id="tableWrap">
+        <table class="grid-table" id="gridTable" aria-label="Bảng danh sách lớp có thể sửa">
+          <thead id="gridHead"></thead>
+          <tbody id="gridBody"></tbody>
+        </table>
+      </div>
+      <p class="table-foot-note" id="visibleCount"></p>
+
+      <!-- Xuất file -->
+      <div class="export-bar">
+        <div class="export-name">
+          <label for="exportFileName">Tên file xuất</label>
+          <div class="export-name-row">
+            <input id="exportFileName" type="text" value="danh-sach-CT2903" />
+            <span class="export-ext">.xlsx</span>
+          </div>
+        </div>
+        <a class="btn" href="/api/sample.xlsx" download="danh-sach-CT2903-mau.xlsx">Tải mẫu trống đúng khuôn</a>
+        <button class="btn btn-primary btn-export" id="btnExport" type="button">XUẤT FILE EXCEL ↓</button>
+      </div>
+      <p class="export-note">File xuất giữ nguyên quốc hiệu, tiêu đề, font Times New Roman/Arial, border từng cột — kể cả các cột mới thêm.</p>
+    </section>
+
+    <!-- ============ 3 BƯỚC ============ -->
+    <section class="steps" aria-label="Ba bước sử dụng">
+      <div class="step">
+        <span class="step-num pixel">01</span>
+        <h3>NẠP KHUÔN</h3>
+        <p>Tải file danh sách lớp .xlsx của bạn, hoặc dùng sẵn mẫu CT2903 trích từ file gốc.</p>
+      </div>
+      <div class="step">
+        <span class="step-num pixel">02</span>
+        <h3>SỬA · THÊM CỘT</h3>
+        <p>Sửa ô điểm trực tiếp, bấm “＋ Thêm cột”, đổi tên tiêu đề cột “Điểm rèn luyện” ngay trên bảng.</p>
+      </div>
+      <div class="step step-orange">
+        <span class="step-num pixel">03</span>
+        <h3>XUẤT EXCEL</h3>
+        <p>Bấm Xuất Excel — nhận file .xlsx đúng định dạng khuôn mẫu, mở ở Excel/Google Sheets là dùng ngay.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="graph-strip graph-bottom" aria-hidden="true"></div>
+  <footer class="footer">
+    <span class="chip chip-black">EXCEL AUTO</span>
+    <p>Khuôn mẫu: <strong>drl (1).xlsx</strong> — lớp CT2903, năm học 2026-2027 · Quốc hiệu &amp; tiêu đề giữ nguyên khi xuất.</p>
+    <span class="pixel footer-px" aria-hidden="true">READY?</span>
+  </footer>
+
+  <!-- ============ MODAL THÊM CỘT ============ -->
+  <div class="modal-backdrop" id="columnModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="columnModalTitle">
+      <button class="modal-close" id="btnCloseColumnModal" type="button" aria-label="Đóng">✕</button>
+      <p class="modal-kicker pixel">NEW COLUMN</p>
+      <h2 id="columnModalTitle">THÊM CỘT MỚI</h2>
+      <form id="columnForm">
+        <label>Tên cột (tiêu đề dòng)*
+          <input id="colTitle" type="text" required placeholder="Ví dụ: Xếp loại, Điểm rèn luyện HK1, Ghi chú…" /></label>
+        <label>Kiểu dữ liệu
+          <select id="colType">
+            <option value="text">Văn bản</option>
+            <option value="score">Số / Điểm (căn giữa, canh số)</option>
+            <option value="number">Số thường</option>
+            <option value="date">Ngày sinh (dd/mm/yyyy)</option>
+            <option value="select">Giới tính Nam / Nữ</option>
+            <option value="code">Mã (nét chữ không đổi thành số)</option>
+          </select></label>
+        <label>Chèn vào vị trí
+          <select id="colPosition"></select></label>
+        <div class="form-row">
+          <label>Độ rộng cột
+            <input id="colWidth" type="number" min="5" max="50" step="1" value="16" /></label>
+          <label>Căn lề
+            <select id="colAlign">
+              <option value="left">Trái</option>
+              <option value="center" selected>Giữa</option>
+              <option value="right">Phải</option>
+            </select></label>
+        </div>
+        <label>Giá trị mặc định cho mọi dòng (để trống nếu không)
+          <input id="colDefault" type="text" placeholder="Ví dụ: Khá, 0, Chưa xếp loại…" /></label>
+        <label class="check-row">
+          <input id="colEmphasis" type="checkbox" />
+          <span>Đóng khung đậm (medium) như cột Điểm rèn luyện trong khuôn gốc</span>
+        </label>
+        <div class="modal-actions">
+          <button class="btn" id="btnCancelColumn" type="button">Hủy</button>
+          <button class="btn btn-primary" type="submit">＋ Thêm cột này</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/js/app.js" defer></script>
+</body>
+</html>
