@@ -1,0 +1,401 @@
+{
+  "meta": {
+    "schoolLeft1": "TRƯỜNG ĐẠI HỌC QUẢN LÝ",
+    "schoolLeft2": "VÀ CÔNG NGHỆ HẢI PHÒNG",
+    "department": "PHÒNG ĐÀO TẠO - QLSV",
+    "nation1": "CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM",
+    "nation2": "Độc Lập - Tự Do - Hạnh Phúc",
+    "title": "DANH SÁCH ĐIỂM RÈN LUYỆN",
+    "classLine": "LỚP: CT2903",
+    "yearLine": "NĂM HỌC 2026-2027"
+  },
+  "columns": [
+    {
+      "key": "stt",
+      "title": "Stt",
+      "type": "stt",
+      "align": "center",
+      "width": 6,
+      "emphasis": false
+    },
+    {
+      "key": "maSV",
+      "title": "Mã SV",
+      "type": "code",
+      "align": "center",
+      "width": 14.71,
+      "emphasis": false
+    },
+    {
+      "key": "lop",
+      "title": "Lớp",
+      "type": "text",
+      "align": "left",
+      "width": 9.86,
+      "emphasis": false
+    },
+    {
+      "key": "hoVa",
+      "title": "Họ và",
+      "type": "text",
+      "align": "left",
+      "width": 20.14,
+      "emphasis": false
+    },
+    {
+      "key": "ten",
+      "title": "Tên",
+      "type": "text",
+      "align": "left",
+      "width": 9,
+      "emphasis": false
+    },
+    {
+      "key": "ngaySinh",
+      "title": "Ngày sinh",
+      "type": "date",
+      "align": "center",
+      "width": 13.29,
+      "emphasis": false
+    },
+    {
+      "key": "gioiTinh",
+      "title": "GT",
+      "type": "select",
+      "align": "center",
+      "width": 6.29,
+      "emphasis": false
+    },
+    {
+      "key": "diemRenLuyen",
+      "title": "Điểm rèn luyện",
+      "type": "score",
+      "align": "center",
+      "width": 22,
+      "emphasis": true
+    }
+  ],
+  "rows": [
+    {
+      "stt": 1,
+      "maSV": "2512101108",
+      "lop": "CT2903",
+      "hoVa": "Vũ Thị Ngọc",
+      "ten": "Ánh",
+      "ngaySinh": "23/04/2007",
+      "gioiTinh": "Nữ",
+      "diemRenLuyen": 65.0
+    },
+    {
+      "stt": 2,
+      "maSV": "2512751134",
+      "lop": "CT2903",
+      "hoVa": "Nguyễn Tiến",
+      "ten": "Đạt",
+      "ngaySinh": "20/09/2007",
+      "gioiTinh": "Nam",
+      "diemRenLuyen": 80.0
+    },
+    {
+      "stt": 3,
+      "maSV": "2512101015",
+      "lop": "CT2903",
+      "hoVa": "Trần Anh",
+      "ten": "Đức",
+      "ngaySinh": "31/12/2007",
+      "gioiTinh": "Nam",
+      "diemRenLuyen": 75.0
+    },
+    {
+      "stt": 4,
+      "maSV": "2512101014",
+      "lop": "CT2903",
+      "hoVa": "Lê Quang",
+      "ten": "Duy",
+      "ngaySinh": "19/10/2007",
+      "gioiTinh": "Nam",
+      "diemRenLuyen": 75.0
+    },
+    {
+      "stt": 5,
+      "maSV": "2512101059",
+      "lop": "CT2903",
+      "hoVa": "Nguyễn Ngọc",
+      "ten": "Hiếu",
+      "ngaySinh": "14/12/2007",
+      "gioiTinh": "Nam",
+      "diemRenLuyen": 72.0
+    },
+    {
+      "stt": 6,
+      "maSV": "2512751034",
+      "lop": "CT2903",
+      "hoVa": "Hoàng Mai",
+      "ten": "Hoa",
+      "ngaySinh": "25/12/2007",
+      "gioiTinh": "Nữ",
+      "diemRenLuyen": 95.0
+    },
+    {
+      "stt": 7,
+      "maSV": "2512101067",
+      "lop": "CT2903",
+      "hoVa": "Phạm Văn",
+      "ten": "Hoàng",
+      "ngaySinh": "23/06/2006",
+      "gioiTinh": "Nam",
+      "diemRenLuyen": 97.0
+    },
+    {
+      "stt": 8,
+      "maSV": "2512101122",
+      "lop": "CT2903",
+      "hoVa": "Phạm Huy",
+      "ten": "Hoàng",
+      "ngaySinh": "22/02/2007",
+      "gioiTinh": "Nam",
+      "diemRenLuyen": 85.0
+    },
+    {
+      "stt": 9,
+      "maSV": "2512101121",
+      "lop": "CT2903",
+      "hoVa": "Nguyễn Văn",
+      "ten": "Hưng",
+      "ngaySinh": "18/04/2007",
+      "gioiTinh": "Nam",
+      "diemRenLuyen": 68.0
+    },
+    {
+      "stt": 10,
+      "maSV": "2512101068",
+      "lop": "CT2903",
+      "hoVa": "Mai Thị",
+      "ten": "Hường",
+      "ngaySinh": "20/06/2007",
+      "gioiTinh": "Nữ",
+      "diemRenLuyen": 95.0
+    },
+    {
+      "stt": 11,
+      "maSV": "2512101078",
+      "lop": "CT2903",
+      "hoVa": "Mai Gia",
+      "ten": "Huy",
+      "ngaySinh": "28/04/2007",
+      "gioiTinh": "Nam",
+      "diemRenLuyen": 75.0
+    },
+    {
+      "stt": 12,
+      "maSV": "2512101102",
+      "lop": "CT2903",
+      "hoVa": "Phạm Quang",
+      "ten": "Huy",
+      "ngaySinh": "09/06/2007",
+      "gioiTinh": "Nam",
+      "diemRenLuyen": 70.0
+    },
+    {
+      "stt": 13,
+      "maSV": "2512101032",
+      "lop": "CT2903",
+      "hoVa": "Nguyễn Gia",
+      "ten": "Khánh",
+      "ngaySinh": "14/09/2007",
+      "gioiTinh": "Nam",
+      "diemRenLuyen": 80.0
+    },
+    {
+      "stt": 14,
+      "maSV": "2512101109",
+      "lop": "CT2903",
+      "hoVa": "Trần Phi",
+      "ten": "Long",
+      "ngaySinh": "27/03/2007",
+      "gioiTinh": "Nam",
+      "diemRenLuyen": 80.0
+    },
+    {
+      "stt": 15,
+      "maSV": "2512101130",
+      "lop": "CT2903",
+      "hoVa": "Vũ Thị Ngọc",
+      "ten": "Mai",
+      "ngaySinh": "20/12/2007",
+      "gioiTinh": "Nữ",
+      "diemRenLuyen": 65.0
+    },
+    {
+      "stt": 16,
+      "maSV": "2512101023",
+      "lop": "CT2903",
+      "hoVa": "Bùi Hoàng",
+      "ten": "Minh",
+      "ngaySinh": "30/12/2007",
+      "gioiTinh": "Nam",
+      "diemRenLuyen": 76.0
+    },
+    {
+      "stt": 17,
+      "maSV": "2512101094",
+      "lop": "CT2903",
+      "hoVa": "Ninh Tuấn",
+      "ten": "Minh",
+      "ngaySinh": "12/11/2004",
+      "gioiTinh": "Nam",
+      "diemRenLuyen": 68.0
+    },
+    {
+      "stt": 18,
+      "maSV": "2512101046",
+      "lop": "CT2903",
+      "hoVa": "Phạm Ngọc",
+      "ten": "Nam",
+      "ngaySinh": "22/05/2007",
+      "gioiTinh": "Nam",
+      "diemRenLuyen": 65.0
+    },
+    {
+      "stt": 19,
+      "maSV": "2512101030",
+      "lop": "CT2903",
+      "hoVa": "Trương Khánh",
+      "ten": "Nguyên",
+      "ngaySinh": "19/08/2007",
+      "gioiTinh": "Nam",
+      "diemRenLuyen": 80.0
+    },
+    {
+      "stt": 20,
+      "maSV": "2512101127",
+      "lop": "CT2903",
+      "hoVa": "Tăng Văn",
+      "ten": "Phong",
+      "ngaySinh": "26/10/2007",
+      "gioiTinh": "Nam",
+      "diemRenLuyen": 68.0
+    },
+    {
+      "stt": 21,
+      "maSV": "2512101061",
+      "lop": "CT2903",
+      "hoVa": "Hoàng Lê",
+      "ten": "Phúc",
+      "ngaySinh": "19/12/2007",
+      "gioiTinh": "Nam",
+      "diemRenLuyen": 69.0
+    },
+    {
+      "stt": 22,
+      "maSV": "2512101039",
+      "lop": "CT2903",
+      "hoVa": "Nguyễn Khắc Kiên Đại",
+      "ten": "Quý",
+      "ngaySinh": "13/11/2007",
+      "gioiTinh": "Nam",
+      "diemRenLuyen": 80.0
+    },
+    {
+      "stt": 23,
+      "maSV": "2512101080",
+      "lop": "CT2903",
+      "hoVa": "Nguyễn Ngọc",
+      "ten": "Sáng",
+      "ngaySinh": "17/07/2007",
+      "gioiTinh": "Nam",
+      "diemRenLuyen": 85.0
+    },
+    {
+      "stt": 24,
+      "maSV": "2512101088",
+      "lop": "CT2903",
+      "hoVa": "Trần Thị Thanh",
+      "ten": "Tâm",
+      "ngaySinh": "04/12/2007",
+      "gioiTinh": "Nữ",
+      "diemRenLuyen": 70.0
+    },
+    {
+      "stt": 25,
+      "maSV": "2512101036",
+      "lop": "CT2903",
+      "hoVa": "Ngô Viết",
+      "ten": "Thế",
+      "ngaySinh": "29/11/2007",
+      "gioiTinh": "Nam",
+      "diemRenLuyen": 65.0
+    },
+    {
+      "stt": 26,
+      "maSV": "2512101043",
+      "lop": "CT2903",
+      "hoVa": "Đỗ Đình",
+      "ten": "Thức",
+      "ngaySinh": "19/10/2007",
+      "gioiTinh": "Nam",
+      "diemRenLuyen": 75.0
+    },
+    {
+      "stt": 27,
+      "maSV": "2512101076",
+      "lop": "CT2903",
+      "hoVa": "Trần Thị Hồng",
+      "ten": "Trang",
+      "ngaySinh": "07/10/2007",
+      "gioiTinh": "Nữ",
+      "diemRenLuyen": 75.0
+    },
+    {
+      "stt": 28,
+      "maSV": "2512101115",
+      "lop": "CT2903",
+      "hoVa": "Vũ Văn",
+      "ten": "Tuấn",
+      "ngaySinh": "13/10/2007",
+      "gioiTinh": "Nam",
+      "diemRenLuyen": 80.0
+    },
+    {
+      "stt": 29,
+      "maSV": "2512101006",
+      "lop": "CT2903",
+      "hoVa": "Nguyễn Anh",
+      "ten": "Tuấn",
+      "ngaySinh": "04/04/2007",
+      "gioiTinh": "Nam",
+      "diemRenLuyen": 95.0
+    },
+    {
+      "stt": 30,
+      "maSV": "2512101114",
+      "lop": "CT2903",
+      "hoVa": "Nguyễn Mạnh",
+      "ten": "Tùng",
+      "ngaySinh": "27/08/2007",
+      "gioiTinh": "Nam",
+      "diemRenLuyen": 85.0
+    },
+    {
+      "stt": 31,
+      "maSV": "2512101003",
+      "lop": "CT2903",
+      "hoVa": "Đào Quốc",
+      "ten": "Việt",
+      "ngaySinh": "25/07/2007",
+      "gioiTinh": "Nam",
+      "diemRenLuyen": 70.0
+    },
+    {
+      "stt": 32,
+      "maSV": "2512101074",
+      "lop": "CT2903",
+      "hoVa": "Đậu Hải",
+      "ten": "Yến",
+      "ngaySinh": "28/08/2007",
+      "gioiTinh": "Nữ",
+      "diemRenLuyen": 80.0
+    }
+  ],
+  "sheetName": "CT2903"
+}
